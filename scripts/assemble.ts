@@ -11,7 +11,7 @@ js = js.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--');
 const fonts =
   'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap';
 
-const html = `<title>WareTrack</title>
+const html = `<title>Warehouse Jobz Ops</title>
 <link rel="stylesheet" href="${fonts}">
 <style>${css}</style>
 <div id="root"></div>

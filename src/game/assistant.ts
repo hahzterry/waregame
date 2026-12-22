@@ -276,7 +276,7 @@ export function brief(world: World, site: Site, before: Before = null): Record<s
   const r = insights(site, now, before);
   const ship = (s: Shipment): Record<string, unknown> => ({ id: s.id, truck: s.truck, dir: s.dir === 'OUT' ? 'outbound' : 'inbound', status: shipState(site, s, now).label, note: shipState(site, s, now).note, product: site.skuById[s.skuId].name, pallets: s.pallets, place: s.place, bay: s.bayId ? t('Bay {n}', { n: site.bayById[s.bayId].n }) : null, dueOnSite: hhmm(s.arriveAt), promised: s.promised ? hhmm(s.promised) : undefined, runningLate: s.late || undefined, rushOrder: s.vip || undefined });
   return {
-    app: 'WareTrack (simulated warehouse yard)',
+    app: 'Warehouse Jobz Ops (simulated warehouse yard)',
     time: hhmm(now), site: { id: site.id, name: site.name, address: site.address }, dispatch: site.auto ? 'autopilot gives trucks their bays; incidents wait for the player' : 'manual: the player gives every truck its bay',
     kpis: { stockPallets: k.pallets, palletCapacity: k.cap, trucksOnSite: k.trucks, dueWithin30Min: k.arriving, baysBusy: k.baysBusy, baysOpen: k.bays, onTime30Days: `${(k.otd * 100).toFixed(1)}%`, deliveredToday: site.stats.delivered, onTimeToday: site.stats.onTime, outboundTrucksToday: k.outTrucks, palletsPutAwayToday: k.putaways },
     bays: openBays(site).map((b) => { const st = bayState(site, b, now); const sh = b.shipmentId ? site.shipById.get(b.shipmentId) : null; return { bay: t('Bay {n}', { n: b.n }), state: st.label, progress: st.n ? `${st.k}/${st.n}` : undefined, truck: sh?.truck, shipment: sh?.id }; }),
@@ -299,7 +299,7 @@ export function brief(world: World, site: Site, before: Before = null): Record<s
 
 // Standing instructions for Claude, sent as the first turn of every call.
 export const RULES = [
-  'You are the assistant built into WareTrack, a 3D warehouse yard dashboard that runs a live simulation. A dispatcher is asking you about the yard.',
+  'You are the assistant built into Warehouse Jobz Ops, a 3D warehouse yard dashboard that runs a live simulation. A dispatcher is asking you about the yard.',
   'Each question comes with the current yard data as JSON. Answer only from that data; if it does not hold the answer, say so plainly. Do not invent trucks, times or numbers.',
   'Be brief: at most about 70 words, plain sentences, no Markdown, no lists unless asked. Lead with the answer.',
   'Refer to things exactly by their ids as written in the data (TRK-2016, #SHP-78015, FL-02, Bay 2) so the page can link them.',

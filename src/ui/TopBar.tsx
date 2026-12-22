@@ -141,7 +141,7 @@ function Alerts() {
 export function TopBar() {
   return (
     <header className="topbar">
-      <div className="brand"><Logo /><h1>WareTrack</h1></div>
+      <div className="brand"><Logo /><h1>Warehouse Jobz Ops</h1></div>
       <Search />
       <div className="topbar__right">
         <SiteSwitch />
