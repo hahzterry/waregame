@@ -1,4 +1,4 @@
-// Arabic, part 2: the game. Levels, badges, goals, dispatch, incidents, upgrades, challenges, the tour.
+Arabic, part 2: the game. Levels, badges, goals, dispatch, incidents, upgrades, challenges, the tour.
 
 import { count, caption } from './ar-count';
 import type { Dictionary } from './types';
